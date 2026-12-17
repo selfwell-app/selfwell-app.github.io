@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://selfwell-app.github.io/sitemap.xml
