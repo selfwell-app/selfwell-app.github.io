@@ -1,74 +1,452 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selfwell: habits, prayer, health &amp; focus in one iPhone app · Privacy &amp; Support</title>
-<meta name="description" content="Selfwell is one iPhone app for your whole day: habits, prayer times &amp; Quran, workouts, food, sleep, journal and an app lock against doomscrolling. Privacy policy and support.">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selfwell: 16 apps. One platform. One better you.</title>
+<meta name="description" content="Selfwell is one iPhone app with 16 tools: habits, prayer times &amp; Quran, workouts, food, sleep, journal, savings and an app lock against doomscrolling. No ads. Privacy policy and support.">
 <meta name="apple-itunes-app" content="app-id=6838406588">
+<meta name="theme-color" content="#050806">
 <link rel="canonical" href="https://selfwell-app.github.io/">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:title" content="Selfwell: 16 apps. One platform. One better you.">
+<meta property="og:description" content="Habits, prayer, workouts, journal, sleep and an app lock in one iPhone app. No ads.">
+<meta property="og:image" content="https://selfwell-app.github.io/assets/spot-poster.jpg">
+<meta property="og:type" content="website">
 <style>
-  :root { --bg:#f6f8f6; --card:#ffffff; --text:#14201a; --muted:#5b6b62; --accent:#16a34a; --line:#e3e9e5; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0f1512; --card:#18201c; --text:#eef3f0; --muted:#9aaba1; --accent:#4ade80; --line:#26302b; } }
+  :root { --bg:#050806; --ink:#eef5f1; --muted:#93a59b; --em:#34d399; --em2:#10b981; --line:rgba(255,255,255,.08); --card:rgba(255,255,255,.035); }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
-  .wrap { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
-  header { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
-  .logo { width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg,#4ade80,#15803d); display:grid; place-items:center; font-size:28px; }
-  h1 { font-size:28px; margin:0; line-height:1.2; }
-  .sub { color:var(--muted); margin:2px 0 0; font-size:15px; }
-  nav { display:flex; gap:8px; margin:18px 0 24px; flex-wrap:wrap; }
-  nav button { border:1px solid var(--line); background:var(--card); color:var(--text); padding:8px 16px; border-radius:999px; font:inherit; font-size:15px; cursor:pointer; }
-  nav button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
-  section.lang { display:none; }
-  section.lang.on { display:block; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background: radial-gradient(60% 40% at 50% -5%, rgba(16,185,129,.28), transparent 70%),
+      repeating-linear-gradient(90deg, transparent 0 9vw, rgba(52,211,153,.035) 9vw 11vw, transparent 11vw 20vw); }
+  a { color:var(--em); }
+  .w { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .metal { background:linear-gradient(180deg,#ffffff 0%,#dfe7e3 45%,#8f9c96 55%,#f4f8f6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad { background:linear-gradient(90deg,#6ee7b7,#34d399 40%,#a7f3d0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .eyebrow { letter-spacing:.22em; text-transform:uppercase; font-size:13px; font-weight:700; color:var(--em); margin:0 0 14px; }
+  /* top bar */
+  .top { position:sticky; top:0; z-index:10; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(5,8,6,.6); border-bottom:1px solid var(--line); }
+  .top .w { display:flex; align-items:center; justify-content:space-between; height:62px; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:800; font-size:19px; letter-spacing:-.01em; }
+  .brand img { width:34px; height:34px; border-radius:9px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; background:linear-gradient(180deg,#3ee0a5,#10b981); color:#03140c; font-weight:800; text-decoration:none; border-radius:999px; padding:14px 24px; box-shadow:0 0 0 1px rgba(255,255,255,.18) inset, 0 10px 40px rgba(16,185,129,.35); letter-spacing:.01em; }
+  .btn svg { width:20px; height:20px; }
+  .btn.sm { padding:9px 16px; font-size:15px; box-shadow:0 0 0 1px rgba(255,255,255,.18) inset; }
+  /* hero */
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; padding:64px 0 40px; }
+  h1 { font-size:clamp(44px,6.4vw,84px); line-height:.98; letter-spacing:-.035em; margin:0 0 22px; font-weight:900; }
+  h1 span { display:block; }
+  .lead { font-size:19px; color:#c6d3cc; max-width:520px; margin:0 0 28px; }
+  .price { color:var(--muted); font-size:14px; margin:16px 0 0; }
+  .phone { position:relative; justify-self:center; width:min(360px,80vw); aspect-ratio:9/16; border-radius:36px; overflow:hidden; background:#000;
+    box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 0 0 7px #0d1210, 0 0 0 8px rgba(255,255,255,.12), 0 40px 120px rgba(16,185,129,.35); }
+  .phone video { width:100%; height:100%; object-fit:cover; display:block; }
+  .snd { position:absolute; right:12px; bottom:12px; border:0; border-radius:999px; padding:8px 14px; font:600 13px/1 inherit; color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(8px); cursor:pointer; }
+  /* sections */
+  section.blk { padding:72px 0; }
+  h2 { font-size:clamp(32px,4.4vw,54px); line-height:1.02; letter-spacing:-.03em; margin:0 0 14px; font-weight:900; }
+  .sub { color:var(--muted); font-size:18px; max-width:620px; margin:0 0 36px; }
+  .center { text-align:center; } .center .sub { margin-inline:auto; }
+  /* 16 tiles */
+  .tiles { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(8,1fr); gap:18px; }
+  .tiles li { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .tiles .g { position:relative; width:100%; max-width:96px; aspect-ratio:1; border-radius:24%; background:radial-gradient(70% 70% at 50% 30%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%), linear-gradient(160deg,#1b2420,#070a09);
+    box-shadow:0 0 0 1px rgba(255,255,255,.12) inset, 0 1px 0 rgba(255,255,255,.18) inset, 0 14px 30px rgba(0,0,0,.6), 0 0 26px color-mix(in srgb, var(--c) 28%, transparent); transition:transform .3s; }
+  .tiles .g { display:grid; place-items:center; }
+  .tiles .g svg { width:52%; height:52%; stroke:#f3f6f5; fill:none; stroke-width:1.8; filter:drop-shadow(0 0 6px var(--c)); }
+  .tiles li:hover .g { transform:translateY(-4px) rotate(-3deg); }
+  .tiles b { font-size:14px; font-weight:600; color:#d5e0da; }
+  /* tabs */
+  .tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:18px; }
+  .tabs figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:24px; overflow:hidden; }
+  .tabs img { width:100%; height:auto; display:block; }
+  .tabs figcaption { padding:14px 16px 18px; color:var(--muted); font-size:15px; line-height:1.45; }
+  .tabs figcaption b { display:block; color:var(--ink); font-size:17px; margin-bottom:2px; }
+  /* promise */
+  .promise { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .promise div { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; }
+  .promise b { display:block; font-size:19px; margin-bottom:4px; }
+  .promise span { color:var(--muted); font-size:15px; }
+  .tools { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .tools a { color:var(--ink); text-decoration:none; border:1px solid var(--line); background:var(--card); padding:10px 18px; border-radius:999px; font-size:15px; }
+  .tools a:hover { border-color:var(--em); }
+  /* finale */
+  .finale { text-align:center; padding:90px 0 80px; border-top:1px solid var(--line); background:radial-gradient(50% 60% at 50% 40%, rgba(16,185,129,.18), transparent 70%); }
+  .finale img { width:96px; height:96px; border-radius:22px; box-shadow:0 20px 60px rgba(16,185,129,.4); }
+  .finale .word { font-size:clamp(48px,7vw,88px); font-weight:900; letter-spacing:-.04em; margin:18px 0 6px; line-height:1; }
+  .finale .lines { font-size:clamp(20px,2.4vw,28px); font-weight:800; line-height:1.3; margin:0 0 30px; }
+  /* privacy & support (kept text, new look) */
+  #privacy { padding:64px 0 40px; border-top:1px solid var(--line); }
+  #privacy .inner { max-width:760px; margin:0 auto; }
+  #privacy h2 { font-size:32px; }
+  nav.l { display:flex; gap:8px; margin:18px 0 24px; flex-wrap:wrap; }
+  nav.l button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 16px; border-radius:999px; font:inherit; font-size:15px; cursor:pointer; }
+  nav.l button[aria-pressed="true"] { background:var(--em2); border-color:var(--em2); color:#03140c; font-weight:700; }
+  section.lang { display:none; } section.lang.on { display:block; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px 22px 8px; margin-bottom:16px; }
-  h2 { font-size:21px; margin:0 0 10px; }
-  h3 { font-size:17px; margin:18px 0 4px; }
-  p, li { margin:0 0 12px; }
-  ul { padding-inline-start:20px; margin:0 0 12px; }
-  .hl { background:color-mix(in srgb, var(--accent) 12%, transparent); border-radius:14px; padding:14px 16px; margin:0 0 16px; font-weight:600; }
-  a { color:var(--accent); overflow-wrap:anywhere; }
+  .card h2 { font-size:22px; letter-spacing:-.01em; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:18px 0 4px; }
+  .card p, .card li { margin:0 0 12px; color:#cfd9d4; }
+  .card ul { padding-inline-start:20px; margin:0 0 12px; }
+  .hl { background:rgba(16,185,129,.12); border-radius:14px; padding:14px 16px; margin:0 0 16px; font-weight:600; }
   .muted { color:var(--muted); font-size:15px; }
   [dir="rtl"] { text-align:right; }
-  .hero { background:linear-gradient(135deg,#15803d,#16a34a 55%,#4ade80); color:#fff; border-radius:22px; padding:22px 22px 18px; margin:0 0 16px; }
-  .hero h2 { font-size:23px; margin:0 0 6px; }
-  .hero p { margin:0 0 12px; opacity:.95; }
-  .hero .btn { display:inline-block; background:#fff; color:#14532d; font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; }
-  .tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-  .tools a { color:#fff; background:rgba(255,255,255,.16); padding:6px 12px; border-radius:999px; text-decoration:none; font-size:15px; }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:24px 0 40px; }
+  /* reveal */
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+  @media (max-width:900px) {
+    .hero { grid-template-columns:1fr; text-align:center; padding-top:40px; gap:36px; }
+    .lead { margin-inline:auto; }
+    .tiles { grid-template-columns:repeat(4,1fr); gap:14px; }
+    .tabs { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -20px; padding:0 20px 8px; }
+    .tabs figure { flex:0 0 72%; scroll-snap-align:center; }
+    .promise { grid-template-columns:1fr 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">🌱</div>
-    <div>
-      <h1>Selfwell</h1>
-      <p class="sub" id="tagline">Datenschutz &amp; Support</p>
-    </div>
-  </header>
+<header class="top"><div class="w">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34">Selfwell</a>
+  <a class="btn sm" href="https://apps.apple.com/app/id6838406588">Get the app</a>
+</div></header>
 
-  <div class="hero" lang="en">
-    <h2>Your whole day in one app</h2>
-    <p>Habits &amp; discipline challenges, prayer times &amp; Quran (or daily Bible reading), workouts, run coach, food, water &amp; sleep, journal, and an app lock that stops TikTok &amp; Instagram after your daily limit. No ads.</p>
-    <a class="btn" href="https://apps.apple.com/app/id6838406588">Download on the App Store</a>
-    <div class="tools">
+<main id="top">
+  <div class="w hero">
+    <div>
+      <p class="eyebrow">One iPhone app</p>
+      <h1><span class="metal">16 Apps.</span><span class="metal">One Platform.</span><span class="grad">One Better You.</span></h1>
+      <p class="lead">Habits, prayer times, workouts, food, sleep, journal, savings and an app lock that stops TikTok &amp; Instagram after your daily limit. All in Selfwell.</p>
+      <a class="btn" href="https://apps.apple.com/app/id6838406588"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.2zM14 5.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a>
+      <p class="price">7-day free trial, then €9.99/month or €59.99/year. No ads.</p>
+    </div>
+    <div class="phone rv">
+      <video id="spot" src="assets/selfwell-spot.mp4" poster="assets/spot-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Selfwell 20-second trailer"></video>
+      <button class="snd" id="snd" type="button">🔇 Tap for sound</button>
+    </div>
+  </div>
+
+  <section class="blk"><div class="w center">
+    <p class="eyebrow rv">Too many apps?</p>
+    <h2 class="rv"><span class="metal">You only need one.</span></h2>
+    <p class="sub rv">16 tools that usually live in 16 different apps, in one calm place.</p>
+    <ul class="tiles rv">
+      <li style="--c:#FF6B3D"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" />
+  <path d="m2.5 21.5 1.4-1.4" />
+  <path d="m20.1 3.9 1.4-1.4" />
+  <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" />
+  <path d="m9.6 14.4 4.8-4.8" />
+</svg></span><b>Workouts</b></li>
+      <li style="--c:#34C77B"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19.496 12a2.5 2.5 0 0 0 .399-2.214A2 2 0 0 0 20.32 6.5 2 2 0 0 0 19 3a2 2 0 0 0-1.5.68 2 2 0 0 0-3.287.424 2.5 2.5 0 0 0-3.189 2.06A3 3 0 0 0 12 12l4-4" />
+  <path d="M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z" />
+  <path d="M7 21h10" />
+  <path d="M9.85 6.907A3.5 3.5 0 0 0 5.05 12" />
+</svg></span><b>Food</b></li>
+      <li style="--c:#FF9F1C"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" />
+  <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" />
+  <path d="M16 17h4" />
+  <path d="M4 13h4" />
+</svg></span><b>Running</b></li>
+      <li style="--c:#3A8DFF"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 5h4" />
+  <path d="M20 3v4" />
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg></span><b>Prayer</b></li>
+      <li style="--c:#A66BFF"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</svg></span><b>Journal</b></li>
+      <li style="--c:#FF4D6D"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h13" />
+  <path d="M18 8c0-2.5-2-2.5-2-5" />
+  <path d="m2 2 20 20" />
+  <path d="M21 12a1 1 0 0 1 1 1v2a1 1 0 0 1-.5.866" />
+  <path d="M22 8c0-2.5-2-2.5-2-5" />
+  <path d="M7 12v4" />
+</svg></span><b>Quit</b></li>
+      <li style="--c:#F5B700"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
+  <path d="M16 10h.01" />
+  <path d="M2 8v1a2 2 0 0 0 2 2h1" />
+</svg></span><b>Savings</b></li>
+      <li style="--c:#20C5D6"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" />
+</svg></span><b>Travel</b></li>
+      <li style="--c:#C79A5B"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 22h14" />
+  <path d="M5 2h14" />
+  <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+  <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+</svg></span><b>Lifetime</b></li>
+      <li style="--c:#FFD23F"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
+  <path d="M5 21h14" />
+</svg></span><b>Discipline</b></li>
+      <li style="--c:#5B6CFF"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 4v16" />
+  <path d="M2 8h18a2 2 0 0 1 2 2v10" />
+  <path d="M2 17h20" />
+  <path d="M6 8v9" />
+</svg></span><b>Sleep</b></li>
+      <li style="--c:#2EC4B6"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg></span><b>App lock</b></li>
+      <li style="--c:#FF7A59"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</svg></span><b>Fasting</b></li>
+      <li style="--c:#FF5FA2"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7" />
+  <path d="m8.5 8.5 7 7" />
+</svg></span><b>Medication</b></li>
+      <li style="--c:#F06292"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg></span><b>Beauty</b></li>
+      <li style="--c:#8BC34A"><span class="g"><svg aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg></span><b>Home</b></li>
+    </ul>
+  </div></section>
+
+  <section class="blk"><div class="w">
+    <p class="eyebrow rv">Five tabs. Your whole day.</p>
+    <h2 class="rv"><span class="metal">Your day. Your body.</span><br><span class="grad">Your mind. Your faith. Your goals.</span></h2>
+    <p class="sub rv">Show only what you need. Hide the rest.</p>
+    <div class="tabs rv">
+      <figure><img src="assets/tab-today.jpg" alt="Selfwell Today tab" width="900" height="1367"><figcaption><b>Today</b>Calendar, water, habits and prayers at a glance.</figcaption></figure>
+      <figure><img src="assets/tab-body.jpg" alt="Selfwell Body tab" width="900" height="1367"><figcaption><b>Body</b>Food by photo, workouts, a run coach and sleep.</figcaption></figure>
+      <figure><img src="assets/tab-mind.jpg" alt="Selfwell Mind tab" width="900" height="1367"><figcaption><b>Mind</b>App lock for TikTok &amp; Instagram, journal and a quit counter.</figcaption></figure>
+      <figure><img src="assets/tab-faith.jpg" alt="Selfwell Faith tab" width="900" height="1367"><figcaption><b>Faith</b>Prayer times, Qibla, Tasbih and your Quran goal.</figcaption></figure>
+      <figure><img src="assets/tab-goals.jpg" alt="Selfwell Goals tab" width="900" height="1367"><figcaption><b>Goals</b>Savings, your travel map and hard discipline challenges.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="w">
+    <div class="promise rv">
+      <div><b>No ads</b><span>Not now, not later.</span></div>
+      <div><b>No account</b><span>Open the app and start.</span></div>
+      <div><b>No tracking</b><span>Your data stays on your iPhone.</span></div>
+      <div><b>English, German, Arabic</b><span>Islam, Christianity and Judaism.</span></div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="w center">
+    <p class="eyebrow rv">Free tools</p>
+    <h2 class="rv" style="font-size:clamp(26px,3vw,36px)">Printables and planners, no sign-up</h2>
+    <div class="tools rv" style="margin-top:24px">
       <a href="quran-khatam-planner/">Quran Khatam Planner</a>
       <a href="ramadan-2027-checklist/">Ramadan 2027 Checklist</a>
       <a href="habit-tracker-2027/">Printable Habit Tracker 2027</a>
       <a href="stop-doom-scrolling/">Stop Doom Scrolling</a>
       <a href="press/">Press</a>
     </div>
-  </div>
+  </div></section>
 
-  <nav>
-    <button data-l="de" aria-pressed="true">Deutsch</button>
-    <button data-l="en" aria-pressed="false">English</button>
-    <button data-l="ar" aria-pressed="false">العربية</button>
-  </nav>
+  <section class="finale"><div class="w">
+    <img class="rv" src="assets/icon.png" alt="Selfwell app icon" width="96" height="96">
+    <div class="word metal rv">Selfwell</div>
+    <p class="lines rv"><span class="metal">16 Apps. One Platform.</span><br><span class="grad">One Better You.</span></p>
+    <a class="btn rv" href="https://apps.apple.com/app/id6838406588">Download Selfwell today</a>
+  </div></section>
 
-  <!-- ===================== DEUTSCH ===================== -->
+  <div id="privacy"><div class="w"><div class="inner">
+    <h2 id="support">Privacy &amp; Support</h2>
+    <nav class="l">
+      <button data-l="en" aria-pressed="true">English</button>
+      <button data-l="de" aria-pressed="false">Deutsch</button>
+      <button data-l="ar" aria-pressed="false">العربية</button>
+    </nav>
   <section class="lang on" id="de" lang="de">
     <div class="card">
       <h2>Datenschutzerklärung</h2>
@@ -253,21 +631,30 @@
       <p class="muted">لا يُغني Selfwell عن الاستشارة الطبية أو العلاجية.</p>
     </div>
   </section>
-</div>
+
+  </div></div></div>
+</main>
+<footer>© 2026 Selfwell · Icons: Lucide (ISC licence) · Selfwell is not a substitute for medical or therapeutic advice.</footer>
 <script>
-  const titles = { de: "Datenschutz & Support", en: "Privacy & Support", ar: "الخصوصية والدعم" };
   function show(l) {
     document.querySelectorAll("section.lang").forEach(s => s.classList.toggle("on", s.id === l));
-    document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
-    document.documentElement.lang = l;
-    document.getElementById("tagline").textContent = titles[l];
+    document.querySelectorAll("nav.l button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
   }
-  document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => { show(b.dataset.l); history.replaceState(null, "", "#" + b.dataset.l); }));
+  document.querySelectorAll("nav.l button").forEach(b => b.addEventListener("click", () => { show(b.dataset.l); history.replaceState(null, "", "#" + b.dataset.l); }));
   // E-Mail erst im Browser zusammensetzen (weniger Spam)
   document.querySelectorAll("a.mail").forEach(a => { const m = a.dataset.u + "@" + a.dataset.d; a.href = "mailto:" + m + "?subject=Selfwell"; a.textContent = m; a.dir = "ltr"; });
-  const h = location.hash.replace("#", "").slice(0, 2);
-  const nav = (navigator.language || "de").slice(0, 2);
-  show(["de", "en", "ar"].includes(h) ? h : ["de", "en", "ar"].includes(nav) ? nav : "en");
+  // old links (#de, #en, #ar, #support-de …) still open the right privacy text
+  const h = location.hash.replace("#", "");
+  const l = h.slice(0, 2), sup = h.startsWith("support-") ? h.slice(8, 10) : "";
+  const pick = ["de", "en", "ar"].includes(l) ? l : ["de", "en", "ar"].includes(sup) ? sup : "en";
+  show(pick);
+  if (pick !== "en" || h) { const t = document.getElementById(h) || document.getElementById("privacy"); requestAnimationFrame(() => t && t.scrollIntoView()); }
+  // sound toggle for the trailer
+  const v = document.getElementById("spot"), s = document.getElementById("snd");
+  s.addEventListener("click", () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } s.textContent = v.muted ? "🔇 Tap for sound" : "🔊 Sound on"; });
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
